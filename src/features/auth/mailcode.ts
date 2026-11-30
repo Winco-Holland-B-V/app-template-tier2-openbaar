@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 /**
  * Inloggen met een code per mail: de stappen, de controles en de toestanden, zonder React

@@ -296,23 +296,23 @@ export type Database = {
     Views: {
       klanten_overzicht: {
         Row: {
-          aangemeld_op: string | null;
+          aangemeld_op: string;
           afgewezen: boolean | null;
-          e_mail: string | null;
-          goedgekeurd: boolean | null;
-          user_id: string | null;
+          e_mail: string;
+          goedgekeurd: boolean;
+          user_id: string;
         };
         ComputedFields: never;
         Relationships: [];
       };
       wagen_overzicht: {
         Row: {
-          aantal: number | null;
+          aantal: number;
           afbeelding: string | null;
           genoeg_voorraad: boolean | null;
-          id: string | null;
+          id: string;
           naam: string | null;
-          product_id: string | null;
+          product_id: string;
           slug: string | null;
           stukprijs_centen: number | null;
           te_koop: boolean | null;

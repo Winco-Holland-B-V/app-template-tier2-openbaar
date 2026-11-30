@@ -1,11 +1,11 @@
 import { data, Form, Link, redirect, useNavigation } from "react-router";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { klantstand } from "@/features/auth/medewerkersessie.server";
 import { WachtOpGoedkeuring } from "@/features/auth/wacht-op-goedkeuring";
 import { euro } from "@/features/winkel/geld";
 import { supabaseVoorVerzoek, vereisGebruiker } from "@/lib/server/sessie.server";
 import { paginaMeta } from "@/lib/vindbaar/meta";
+import { z } from "@/lib/zod";
 import { SITE } from "@/site";
 import type { Route } from "./+types/wagen";
 

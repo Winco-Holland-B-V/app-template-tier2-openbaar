@@ -394,8 +394,9 @@ function CodeStap({
     <Pagina kop="Vul de code in" merk={merk}>
       <p className="text-sm text-muted-foreground">
         Verstuurd naar <span className="font-medium text-foreground">{email}</span>.{" "}
-        {vooraf ? "De code werkt een dag." : "De code is een kwartier geldig."} Je kunt ook op de
-        link in de mail klikken.
+        {/* Bij vooraf kiest de inrichting de duur (link_geldig_dagen in toegang.json, 1 tot 7
+            dagen); de mail noemt hem, het scherm niet. */}
+        {vooraf ? "" : "De code is een kwartier geldig. "}Je kunt ook op de link in de mail klikken.
       </p>
       <Form ref={formulier} method="post" className="flex flex-col gap-4" noValidate>
         <input type="hidden" name="doe" value="code" />

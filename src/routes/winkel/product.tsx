@@ -1,5 +1,4 @@
 import { data, Link, useFetcher } from "react-router";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { klantstand } from "@/features/auth/medewerkersessie.server";
 import { WachtOpGoedkeuring } from "@/features/auth/wacht-op-goedkeuring";
@@ -15,6 +14,7 @@ import {
 import { vindbaarAdres } from "@/lib/vindbaar/adres.server";
 import { kruimelpadLd, productLd } from "@/lib/vindbaar/json-ld";
 import { paginaMeta } from "@/lib/vindbaar/meta";
+import { z } from "@/lib/zod";
 import { SITE } from "@/site";
 import type { Route } from "./+types/product";
 

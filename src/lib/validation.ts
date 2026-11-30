@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 /**
  * Alles wat van buiten komt (formulieren, webhooks, API's) gaat eerst door Zod.

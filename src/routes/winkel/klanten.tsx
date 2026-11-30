@@ -1,5 +1,4 @@
 import { data, Form, Link, useNavigation } from "react-router";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -7,6 +6,7 @@ import { MedewerkersKnop, OpnieuwAlsMedewerker } from "@/features/auth/medewerke
 import { medewerkersessie } from "@/features/auth/medewerkersessie.server";
 import { supabaseVoorVerzoek, vereisGebruiker } from "@/lib/server/sessie.server";
 import { paginaMeta } from "@/lib/vindbaar/meta";
+import { z } from "@/lib/zod";
 import { SITE } from "@/site";
 import type { Route } from "./+types/klanten";
 

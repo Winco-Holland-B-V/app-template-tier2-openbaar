@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { env, envSchema, inlogNietIngericht, NIET_INGERICHT } from "./env";
 
 describe("env", () => {

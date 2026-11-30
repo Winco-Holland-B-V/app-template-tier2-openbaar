@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 /**
  * De regels voor een wachtwoord, voor de server (wachtwoord.server.ts) en de pagina samen.

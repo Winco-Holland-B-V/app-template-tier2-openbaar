@@ -11,8 +11,10 @@
 
   De link gaat naar de inlogpagina van de app met token_hash, niet naar Supabase zelf. De pagina
   logt in met een formulier dat een scriptje in de browser meteen verstuurt; een linkscanner die
-  de pagina zonder scripts opent, verbruikt de link niet. De link en de code werken 24 uur
-  (mailer_otp_exp in de inrichting): een link van een medewerker werkt de volgende ochtend nog.
+  de pagina zonder scripts opent, verbruikt de link niet. De link en de code werken standaard een
+  dag (mailer_otp_exp in de inrichting): een link van een medewerker werkt de volgende ochtend nog.
+  Met link_geldig_dagen in toegang.json (1 tot en met 7) werken ze langer; de mail die de
+  inrichting zet, noemt dan die duur.
 
   Het adres van de app komt uit SiteURL, niet uit RedirectTo: dat geeft de aanvrager zelf op.
 -->

@@ -261,7 +261,7 @@ describe("de stand vooraf", () => {
     expect(formulier).toContain('name="doe" value="link"');
   });
 
-  it("de code: een dag geldig", () => {
+  it("de code bij vooraf: geen vaste duur in het scherm (die staat in de mail)", () => {
     const pagina = teken({
       ...VOORAF,
       stap: "code",
@@ -271,7 +271,10 @@ describe("de stand vooraf", () => {
       fout: null,
       melding: null,
     });
-    expect(pagina).toContain("De code werkt een dag.");
+    // De duur staat in de mail (link_geldig_dagen in toegang.json), niet vast in het scherm.
+    expect(pagina).not.toContain("werkt een dag");
+    expect(pagina).not.toContain("kwartier");
+    expect(pagina).toContain("Je kunt ook op de link in de mail klikken.");
   });
 
   it("inloggen met wachtwoord: geen Wachtwoord vergeten, maar terug naar de code", () => {
