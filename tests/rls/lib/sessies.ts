@@ -307,17 +307,24 @@ export function voegKoppelingToe(userId: string, provider: "phone"): void {
 /**
  * Zet tijdens één test een policy zonder poort op een tabel: wat er gebeurt als iemand de
  * poort van een klantportaal vergeet (docs/WERKWIJZE.md). Zo is te bewijzen dat de controle
- * op de database dat ziet. De policy gaat na afloop altijd weer weg.
+ * op de database dat ziet. De policy gaat na afloop altijd weer weg. `kolom` is de kolom met
+ * de eigenaar van de rij (het id van de gebruiker); bij de tabellen van de template `klant_id`.
  *
  * In de gewone tier 2-template heet deze hulp `metPoortOp` en zet hij de poort juist even
  * aan: die template is zelf geen klantportaal, deze wel.
  */
-export async function metOpenPolicyOp(tabel: string, doe: () => Promise<void>): Promise<void> {
-  if (!/^[a-z_]+$/.test(tabel)) throw new Error("Ongeldige testgegevens.");
+export async function metOpenPolicyOp(
+  tabel: string,
+  doe: () => Promise<void>,
+  kolom = "klant_id",
+): Promise<void> {
+  if (!/^[a-z_]+$/.test(tabel) || !/^[a-z_]+$/.test(kolom)) {
+    throw new Error("Ongeldige testgegevens.");
+  }
   const naam = `${tabel}_zonder_poort_test`;
   alsBeheerder(
     `create policy "${naam}" on public.${tabel} for select to authenticated
-       using (klant_id = (select auth.uid()))`,
+       using (${kolom} = (select auth.uid()))`,
   );
   try {
     await doe();

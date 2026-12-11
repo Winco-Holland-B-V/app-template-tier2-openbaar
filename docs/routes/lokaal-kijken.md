@@ -107,10 +107,10 @@ app op je eigen computer draait, nooit bij het bouwen. `.env.local` zelf blijft 
 was.
 
 Op het inlogscherm staat daarna een knop **Inloggen als testgebruiker**. Die knop is er
-alleen op je eigen computer; in een preview of in productie nooit. Een app van vóór versie
-34 heeft die knop nog niet. Daar staat lokaal het gewone formulier met e-mail en
-wachtwoord: vul daar het adres (`VITE_TESTLOGIN_EMAIL`) en het wachtwoord
-(`VITE_TESTLOGIN_WACHTWOORD`) uit `.env.development.local` in.
+alleen op je eigen computer; in een preview of in productie nooit. Het wachtwoord
+typt niemand over: een assistent vraagt er nooit om en vult het nergens in. Werkt de knop
+niet meer (het wachtwoord wordt elke dag vernieuwd en lopende sessies worden dan verbroken),
+start dan de preview opnieuw of draai `pnpm testlogin`; daarna werkt de knop weer.
 
 Lukt het niet, dan zegt het script waarom. De gewone oorzaken:
 

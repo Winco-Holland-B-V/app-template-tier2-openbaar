@@ -87,6 +87,27 @@ describe("de inlogpagina, kant-en-klaar van de server", () => {
     expect(pagina).not.toContain('id="email-fout"');
   });
 
+  it("wie zijn adres nog moet bevestigen, ziet het formulier voor klanten niet (Stack#128)", () => {
+    // Een medewerker die daar zijn adres invult, krijgt een klantaccount en sluit zichzelf buiten.
+    for (const vooraf of [false, true]) {
+      const pagina = teken({
+        ...BASIS,
+        vooraf,
+        stap: "adres",
+        email: "",
+        fout: fout("bevestig-adres"),
+      });
+      expect(pagina).toContain("klik op de link in die mail");
+      const lijst = formulieren(pagina);
+      expect(lijst).toHaveLength(1);
+      expect(lijst[0]).toContain('name="dienst" value="cloudflare"');
+      expect(pagina).not.toContain('name="email"');
+    }
+    // Elke andere weigering laat het formulier staan.
+    const ander = teken({ ...BASIS, stap: "adres", email: "", fout: fout("dienst") });
+    expect(formulieren(ander)).toHaveLength(2);
+  });
+
   it("de code: het veld voor de telefoon, het adres erbij, opnieuw sturen en een ander adres als formulier", () => {
     const pagina = teken({
       ...BASIS,

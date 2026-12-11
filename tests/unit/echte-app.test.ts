@@ -421,10 +421,11 @@ function bouwEchteApp(): string {
 
 /** De omgeving van een app in CI: niets van deze testrun of van de template-CI. */
 function omgevingVanDeApp(): NodeJS.ProcessEnv {
-  const env: NodeJS.ProcessEnv = {};
-  for (const [sleutel, waarde] of Object.entries(process.env)) {
-    if (/^(?:GITHUB_|VITEST|VITE_|TEST$|NODE_ENV$|PR_BODY$)/.test(sleutel)) continue;
-    env[sleutel] = waarde;
+  // Een kopie waaruit we weghalen, geen leeg object dat we vullen: staat er een .env.local,
+  // dan maakt `wrangler types` de sleutels daaruit verplicht en is `{}` geen geldige omgeving.
+  const env: NodeJS.ProcessEnv = { ...process.env };
+  for (const sleutel of Object.keys(env)) {
+    if (/^(?:GITHUB_|VITEST|VITE_|TEST$|NODE_ENV$|PR_BODY$)/.test(sleutel)) delete env[sleutel];
   }
   return env;
 }

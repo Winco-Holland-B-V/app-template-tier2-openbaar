@@ -115,9 +115,10 @@ docs/solutions/        gedocumenteerde oplossingen van eerdere problemen (bugs, 
 - **Lokaal log je in als testgebruiker** (`testgebruiker@stagetwo.nl`, de knop op het
   inlogscherm), niet via Cloudflare of met een code per mail. De testgebruiker is een
   goedgekeurde klant (`supabase/testrol.sql`), nooit medewerker: een scherm voor
-  medewerkers bekijk je op de preview, met de knop voor medewerkers. Heeft de app die knop nog niet, vul dan in het gewone
-  formulier het adres en wachtwoord in uit `.env.development.local`
-  (`VITE_TESTLOGIN_EMAIL` en `VITE_TESTLOGIN_WACHTWOORD`). De testdatabase is een kopie van
+  medewerkers bekijk je op de preview, met de knop voor medewerkers. Vraag de gebruiker nooit om een
+  wachtwoord en typ het zelf nergens in. Werkt de knop niet (het wachtwoord wordt elke dag
+  vernieuwd), start dan de preview opnieuw: die haalt het nieuwe op en zegt in zijn logboek
+  waarom het niet lukt (zie `docs/routes/lokaal-kijken.md`). De testdatabase is een kopie van
   echte gegevens: dat wachtwoord komt nooit in git, een PR-tekst of het gesprek. Ziet de
   testgebruiker niets, dan is hij nog geen goedgekeurde klant of is het scherm voor
   medewerkers; zeg dat, in plaats van om het inloggen heen te werken.

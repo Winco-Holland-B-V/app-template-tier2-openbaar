@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { databaseModus, testDatabase } from "./lib/stack-config.mjs";
+import { zetTestomgeving } from "./lib/testomgeving.mjs";
 
 /**
  * De preview van de Claude-app: `.claude/launch.json` start dit script, en de app laat
@@ -78,6 +79,11 @@ if (modus !== "geen") {
         "De preview praat nooit met productie: wat je hier aanklikt, gebeurt dan echt.",
         "Verwijder .env.local; dan schrijft de preview hem opnieuw, met de testdatabase.",
       ]);
+    }
+    // De balk van de testomgeving hoort in .env.development.local (sinds versie 49); een
+    // .env.local van een eerdere versie had de regel zelf, en dat maakte `pnpm check` rood.
+    if (ref !== null && ref === test?.project_ref) {
+      zetTestomgeving();
     }
     // Bij elke start de testlogin vernieuwen (in .env.development.local); env:test deed dat
     // net al als hij .env.local schreef. Lukt het niet (offline, geen artifact), dan start de app gewoon.

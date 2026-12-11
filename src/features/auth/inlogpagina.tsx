@@ -127,29 +127,41 @@ export function Inlogpagina({ stand, uitkomst, merk }: Props) {
     uitkomst?.soort === "adres" || uitkomst?.soort === "dienst" ? uitkomst.fout : stand.fout;
   // Een weigering na de knop voor medewerkers gaat niet over het adresveld van de klant.
   const vanDienst = fout !== null && isFoutVanDienst(fout.soort);
+  // Een medewerker die zijn adres nog moet bevestigen, ziet het formulier voor klanten niet:
+  // vult hij daar zijn adres in, dan maakt Supabase er een klantaccount van en komt hij er
+  // zelf niet meer in. Alleen de uitleg en de knop voor medewerkers blijven over.
+  const zonderMail = fout?.soort === "bevestig-adres";
+  const metMail = stand.metMail && !zonderMail;
   if (stand.vooraf) {
     return (
-      <Vooraf stand={stand} uitkomst={uitkomst} merk={merk} fout={fout} vanDienst={vanDienst} />
+      <Vooraf
+        stand={stand}
+        uitkomst={uitkomst}
+        merk={merk}
+        fout={fout}
+        vanDienst={vanDienst}
+        zonderMail={zonderMail}
+      />
     );
   }
   return (
     <Pagina kop="Inloggen" merk={merk}>
       {fout && (vanDienst || !stand.metMail) ? <Melding>{fout.tekst}</Melding> : null}
-      {stand.metMail ? (
+      {metMail ? (
         <AdresStap
           email={uitkomst?.soort === "adres" ? uitkomst.email : stand.email}
           fout={vanDienst ? null : fout}
           robotSleutel={stand.robotSleutel}
         />
       ) : null}
-      {stand.metMail && stand.knoppen.includes("cloudflare") ? (
+      {metMail && stand.knoppen.includes("cloudflare") ? (
         // Supabase kent één account per adres. Een medewerker die hier zijn werkadres invult,
         // maakt een klantaccount op dat adres en loopt daarna vast bij de knop.
         <p className="text-sm text-muted-foreground">
           Werk je hier? Gebruik de knop Inloggen voor medewerkers.
         </p>
       ) : null}
-      {stand.metMail && stand.knoppen.length > 0 ? (
+      {metMail && stand.knoppen.length > 0 ? (
         <div className="flex items-center gap-3 text-xs text-muted-foreground" aria-hidden="true">
           <span className="h-px flex-1 bg-border" />
           of
@@ -227,12 +239,14 @@ function Vooraf({
   merk,
   fout,
   vanDienst,
+  zonderMail,
 }: {
   stand: Inlogstand;
   uitkomst: Inloguitkomst | undefined;
   merk: string;
   fout: Fout | null;
   vanDienst: boolean;
+  zonderMail: boolean;
 }) {
   // Google eerst: dat is een knop voor klanten. Die voor medewerkers als laatste.
   const knoppen = [...stand.knoppen].sort(
@@ -241,15 +255,17 @@ function Vooraf({
   return (
     <Pagina kop="Inloggen" merk={merk}>
       {fout && vanDienst ? <Melding>{fout.tekst}</Melding> : null}
-      <AdresStap
-        email={
-          uitkomst?.soort === "adres" ? uitkomst.email : stand.stap === "adres" ? stand.email : ""
-        }
-        fout={vanDienst ? null : fout}
-        robotSleutel={stand.robotSleutel}
-        knoptekst="Stuur me een code"
-      />
-      {knoppen.length > 0 ? (
+      {zonderMail ? null : (
+        <AdresStap
+          email={
+            uitkomst?.soort === "adres" ? uitkomst.email : stand.stap === "adres" ? stand.email : ""
+          }
+          fout={vanDienst ? null : fout}
+          robotSleutel={stand.robotSleutel}
+          knoptekst="Stuur me een code"
+        />
+      )}
+      {knoppen.length > 0 && !zonderMail ? (
         <div className="flex items-center gap-3 text-xs text-muted-foreground" aria-hidden="true">
           <span className="h-px flex-1 bg-border" />
           of
@@ -264,12 +280,14 @@ function Vooraf({
           {`Medewerker? Log in met de knop ${KNOPTEKST.cloudflare}, niet met Google.`}
         </p>
       ) : null}
-      <Link
-        to={loginAdres(stand.volgende, "met=wachtwoord")}
-        className="text-sm text-primary underline-offset-4 hover:underline"
-      >
-        Inloggen met wachtwoord
-      </Link>
+      {zonderMail ? null : (
+        <Link
+          to={loginAdres(stand.volgende, "met=wachtwoord")}
+          className="text-sm text-primary underline-offset-4 hover:underline"
+        >
+          Inloggen met wachtwoord
+        </Link>
+      )}
     </Pagina>
   );
 }

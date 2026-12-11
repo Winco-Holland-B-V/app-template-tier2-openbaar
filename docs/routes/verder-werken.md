@@ -4,6 +4,9 @@ Dit is de enige route waarlangs werk in deze app terechtkomt. Hij geldt voor ied
 ook voor een kleine tekstwijziging, want de route is precies wat het veilig maakt om
 zonder programmeerkennis te bouwen.
 
+Is dit de eerste wijziging aan een nieuwe app? Lees dan eerst "De eerste wijziging van een nieuwe
+app: het voorbeeld weg", verderop in dit bestand.
+
 ## Stap 1: Weet wat je gaat maken
 
 Vraag door tot je één zin kunt opschrijven die begint met "na deze wijziging kan de
@@ -57,8 +60,8 @@ Code herinnert de plugin je eraan zodra je in `supabase/migrations/` schrijft.
 
 **Kijk eerst lokaal, ingelogd als testgebruiker, met echte gegevens.** In de Claude-app start
 de preview vanzelf (`.claude/launch.json`), tegen de testdatabase, en haalt hij de testlogin
-op. Log in met de knop "Inloggen als testgebruiker" (heeft de app die knop nog niet, vul dan
-in het gewone formulier het adres en wachtwoord uit `.env.development.local` in) en klik de
+op. Log in met de knop "Inloggen als testgebruiker" (werkt hij niet, start dan de preview
+opnieuw: het wachtwoord wordt elke dag vernieuwd; vraag de gebruiker er nooit om) en klik de
 wijziging zelf na voordat je iets laat zien. Met een andere assistent: `docs/routes/lokaal-kijken.md`. Het is een
 hulpmiddel tijdens het bouwen, niet de oplevering: die volgt hieronder. De Cloudflare-preview
 van de pull request is het laatste nakijken, door de gebruiker.
@@ -206,6 +209,48 @@ Een taak is klaar als, en alleen als:
 
 Niet eerder. Meld niet "het is af" bij een rode check, een concept-PR of een ontbrekende
 preview; meld dan wat er nog mist.
+
+## De eerste wijziging van een nieuwe app: het voorbeeld weg
+
+Een nieuwe app uit deze template begint met een voorbeeld: een kleine winkel. Die laat zien hoe
+openbare pagina's, prijzen per klant en bestellen werken (`docs/routes/webshop.md`), maar hoort
+niet in de eigen app. Haal hem weg in de **eerste** pull request, vóór er iets anders wordt
+gemerged. Wordt de app een webshop, lees dan eerst `docs/routes/webshop.md` en bewaar wat je
+wilt hergebruiken.
+
+Wat weg gaat:
+
+| Wat | Waar |
+|---|---|
+| De pagina's en schermen van de winkel | `src/routes/winkel/`, `src/features/winkel/`, `src/routes/routes.test.tsx`, en hun regels in `src/routes.ts` |
+| De afbeeldingen | `public/voorbeeldshop/` |
+| De tabellen en gegevens | `supabase/migrations/*_voorbeeldshop.sql`, en de inhoud van `supabase/seed.sql` (laat het bestand staan, met alleen een regel commentaar) |
+| De tests van het voorbeeld | `tests/rls/voorbeeldshop.test.ts`, `tests/rls/klantportaal.test.ts`, `e2e/voorbeeldshop*.spec.ts`, `e2e/klantportaal.spec.ts`, `e2e/happy-path.spec.ts` |
+| De regels in `stack.config.json` die functies van de winkel noemen | in `klantportaal_vrije_functies`, `klantportaal_openbaar` en `leesfuncties`; `is_medewerker` en `is_goedgekeurde_klant` blijven staan |
+
+De migraties `*_klantportaal.sql` en `*_klantaccounts.sql` blijven: dat is de inlog voor
+klanten, niet het voorbeeld. Zet er meteen de eerste eigen pagina voor in de plaats, met een
+test, haal de databasetypes opnieuw op (`pnpm db:types:uit-ci`, na de eerste push), en wijs in `stack.config.json` onder `browsertest` de eigen pagina's aan
+(`openbare_pagina` en `pagina_met_inlog`); heeft de app die nog niet, laat de regel dan weg.
+Met de migratie van het voorbeeld verdwijnt ook de pagina waarop een medewerker klanten
+goedkeurt (`/klanten`): heeft de app goedgekeurde klanten nodig, bouw die pagina dan opnieuw
+in de eigen app.
+
+**De migratie mag alleen weg zolang hij nergens is toegepast.** Dat is zo tot de eerste merge
+nadat de app een database heeft gekregen: vanaf dan staat de winkel in de testdatabase en in
+productie, en weigert Database bijwerken een bestand dat is verdwenen ("Remote migration
+versions not found"). Kijk het na in de beheer-repo of in GitHub: is de workflow Database
+bijwerken al een keer groen geweest op `main`, dan is hij toegepast.
+
+**Is hij al toegepast?** Laat het bestand `*_voorbeeldshop.sql` dan staan, ongewijzigd, en
+schrijf een nieuwe migratie die de winkel weghaalt (`docs/routes/databasewijziging.md`): eerst
+de functies en views, dan de tabellen, elk met `drop ... if exists`. De namen staan in het
+bestand van het voorbeeld. Een tabel weggooien is een destructieve migratie: de pull request
+vraagt om de regel `Bevestigd: destructieve migratie`. De rest van de lijst hierboven gaat
+gewoon weg.
+
+Goed als: `pnpm check` groen is zonder een bestand van het voorbeeld, en de app op `/` de eigen
+pagina toont.
 
 ## Na de merge: Edge Functions live zetten
 

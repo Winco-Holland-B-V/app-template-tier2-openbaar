@@ -71,7 +71,7 @@
     "`browser` in stack.config.json) zijn van de template."
   ],
   "manifestFormaat": 2,
-  "stackVersion": 48,
+  "stackVersion": 49,
   "variant": "cloudflare-openbaar",
   "template": "app-template-tier2-openbaar",
   "vanDeTemplate": {
@@ -109,6 +109,7 @@
       "scripts/guard-escape-hatches.mjs",
       "scripts/guard-template.mjs",
       "scripts/guard-cloudflare.mjs",
+      "scripts/guard-ingericht.mjs",
       "scripts/check-types-in-sync.mjs",
       "scripts/write-db-types.mjs",
       "scripts/types-uit-ci.mjs",
@@ -121,6 +122,8 @@
       "scripts/preview-config.mjs",
       "scripts/apparaat-nieuw.mjs",
       "scripts/testlogin.mjs",
+      "tests/unit/testomgeving.test.ts",
+      "scripts/lib/testomgeving.mjs",
       "supabase/functions/_shared/apparaat.ts",
       "supabase/functions/_shared/apparaat-kern.ts",
       "supabase/functions/_shared/mail.ts",
@@ -137,6 +140,7 @@
       "tests/unit/db-url.test.ts",
       "tests/unit/deploy-db-workflow.test.ts",
       "tests/unit/guard-cloudflare.test.ts",
+      "tests/unit/guard-ingericht.test.ts",
       "tests/unit/guard-secrets.test.ts",
       "tests/unit/guard-secrets-binair.test.ts",
       "tests/unit/guard-template.test.ts",
@@ -251,5 +255,6 @@
     "playwright.config.ts",
     "wrangler.jsonc",
     "pnpm-workspace.yaml"
-  ]
+  ],
+  "nietMeenemen": [".github/workflows/taggen.yml"]
 }

@@ -450,10 +450,19 @@ describe("kwaliteitspoort", () => {
     expect(code.steps.some((s) => s.uses?.startsWith("denoland/setup-deno@"))).toBe(true);
   });
 
-  it("draait in de job Code de RLS-guards: beveiliging per tabel en de A/B-test per tabel", () => {
-    const runs = job("checks", ci).steps.map((s) => s.run);
-    expect(runs).toContain("node scripts/guard-rls.mjs");
-    expect(runs).toContain("node scripts/guard-rls-tests.mjs");
+  it("draait de RLS-guards: beveiliging per tabel in Code, de A/B-test per tabel in de databasejob", () => {
+    const code = job("checks", ci).steps.map((s) => s.run);
+    expect(code).toContain("node scripts/guard-rls.mjs");
+    // Sinds versie 49 niet meer in Code: de test van een nieuwe tabel heeft de databasetypes
+    // nodig, en die levert de databasejob. Stond de eis in Code, dan startte die job nooit.
+    expect(code).not.toContain("node scripts/guard-rls-tests.mjs");
+    const database = job("database", ci).steps;
+    const guard = database.find((s) => s.run === "node scripts/guard-rls-tests.mjs");
+    expect(guard?.if).toBe("steps.stack.outputs.modus == 'eigen'");
+    // Na de types en de RLS-tests: de types staan dan al in het log, ook als de guard rood is.
+    const plek = (deel: string) => database.findIndex((s) => s.run?.includes(deel));
+    expect(plek("db:types:check")).toBeGreaterThan(-1);
+    expect(plek("guard-rls-tests")).toBeGreaterThan(plek("db:types:check"));
   });
 
   it("bewaart de browser van Playwright tussen runs", () => {
