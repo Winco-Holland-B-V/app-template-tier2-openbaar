@@ -132,6 +132,7 @@
       "docs/routes/verder-werken.md",
       "docs/routes/databasewijziging.md",
       "docs/routes/lokaal-kijken.md",
+      "docs/routes/functies.md",
       "biome.json",
       "tests/unit/apparaat.test.ts",
       "tests/unit/cloudflare-config.test.ts",
