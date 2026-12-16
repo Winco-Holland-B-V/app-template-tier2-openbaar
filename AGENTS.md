@@ -64,7 +64,9 @@ De Kwaliteitspoort houdt een pull request tegen die hieroverheen gaat.
 ## Wat geen controle afdwingt, maar wel geldt
 
 - Opleveren gaat via de Cloudflare-preview van de pull request, nooit via een
-  `localhost`-adres. `pnpm dev` weigert daarom; dat is geen storing.
+  `localhost`-adres. `pnpm dev` weigert daarom; dat is geen storing. Meekijken op de eigen
+  computer mag wel: wil de gebruiker eerst het scherm zien en bijsturen, volg dan "Eerst
+  schetsen, dan bouwen" in `docs/routes/verder-werken.md`.
 - Lokaal kijk je tegen de testdatabase, nooit tegen productie. Je logt in als testgebruiker
   (de knop op het inlogscherm): een goedgekeurde klant, nooit medewerker. Een scherm voor
   medewerkers bekijk je op de preview. Het wachtwoord van de testgebruiker komt nooit in git,

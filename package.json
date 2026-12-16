@@ -42,7 +42,7 @@
     "apparaat:nieuw": "node scripts/apparaat-nieuw.mjs"
   },
   "dependencies": {
-    "@sentry/react": "^11.26.0",
+    "@sentry/react": "^11.27.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "class-variance-authority": "^0.7.1",

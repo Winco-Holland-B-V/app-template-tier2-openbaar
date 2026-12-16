@@ -40,7 +40,11 @@ grep -rlE 'public\.(klanten|is_medewerker|is_goedgekeurde_klant|klant_aanmelden|
 
 1. De versie is dezelfde als die van de openbare template (43 of hoger). Lager: eerst
    `/stagetwo-tier2:updaten` op de gewone template, die pull request mergen, dan hier verder.
-   Twee sprongen tegelijk maken elke fout onleesbaar.
+   Twee sprongen tegelijk maken elke fout onleesbaar. Loopt de app twee of meer versies achter,
+   of is het een kopie of een herbouw, dan is een verse app korter: maak met
+   `/stagetwo-tier2:nieuwe-app` een nieuwe app uit de openbare template en zet de schermen,
+   migraties en tests van de oude app erin. De stappen 4 tot en met 9 hieronder gelden dan nog
+   steeds als werklijst.
 2. `"database": true`. Anders: een app zonder eigen database hoort niet op deze template.
 3. Een regel met `"custom_domain": true`. Geen uitvoer: je kunt omzetten, maar zonder eigen
    domein is niets vindbaar en kunnen klanten er niet bij. Zeg de bouwer dat de owner een
@@ -205,10 +209,11 @@ Goed als: `pnpm typecheck` en `pnpm lint` geven alleen nog fouten over de databa
 ## Stap 6: De voorbeeldwinkel weg
 
 De app krijgt bij stap 2 en 3 niets van de voorbeeldwinkel mee, maar wat er toch staat, gaat
-weg: `src/routes/winkel/`, `src/features/winkel/`, `public/voorbeeldshop/`, de migratie
-`*_voorbeeldshop.sql`, `e2e/voorbeeldshop-*.spec.ts` en `tests/rls/voorbeeldshop.test.ts`.
-De tests van de template leunen daar niet op (`tests/unit/echte-app.test.ts` bewaakt dat in
-de template).
+weg. De volledige lijst staat in `docs/routes/verder-werken.md`, "De eerste wijziging van een
+nieuwe app: het voorbeeld weg" (de lijst `VAN_HET_VOORBEELD` in `tests/unit/echte-app.test.ts`
+is dezelfde). De tests van de template leunen daar niet op; die test bewaakt dat in de
+template. Met het voorbeeld verdwijnt ook de enige browsertest van een klantreis: schrijf er
+één voor de eigen app (inloggen als klant, de belangrijkste handeling, het resultaat).
 
 Zet in `stack.config.json` welke pagina's de browsertests van de serverlaag gebruiken:
 
@@ -388,7 +393,7 @@ Eén pull request, als concept, met in de tekst:
 - **wat er voor gebruikers verandert**: iedereen logt één keer opnieuw in (de sessie staat nu
   in een cookie); klanten loggen in met een code per mail, medewerkers met de knop voor
   Cloudflare; het adres van de app blijft hetzelfde;
-- de migratie met haar `-- uitleg:`-regels, en welke tabellen nu een poort hebben;
+- wat de migratie doet, en welke tabellen nu een poort hebben;
 - welke schermen browser-scherm bleven en welke vindbaar werden;
 - wat er in `browser` in `stack.config.json` staat, en waarom.
 
